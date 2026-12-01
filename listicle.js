@@ -334,16 +334,6 @@
          <p class="quiet">Picture a day when food is <em>just food.</em></p>
          <p class="cap">Food noise means thinking about food all day long. Most people just want it to get quiet.</p>
        </div>
-       <div class="trustrow">
-         <a href="https://www.legitscript.com/websites/?checker_keywords=trygenesis.com" target="_blank" rel="noopener" aria-label="Check the LegitScript seal for trygenesis.com"><img src="https://static.legitscript.com/seals/30880939.png" width="292" height="316" alt="LegitScript certified seal for trygenesis.com"></a>
-         <div class="chips">
-           <span class="tchip">Licensed providers</span>
-           <span class="tchip">All online</span>
-           <span class="tchip">Free shipping</span>
-           <span class="tchip">No insurance needed</span>
-           <span class="tchip">Chat with your care team</span>
-         </div>
-       </div>
        <p><b>This is for anyone who eats a meal and right away thinks about the next one.</b></p>
        <p>Most people who look into weight loss shots don't just want a lower number.</p>
        <p>They want the quiet.</p>
