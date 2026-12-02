@@ -13,7 +13,7 @@ GHL Custom JS/HTML element (set that section to full width with 0 padding):
 - **Learning:** traffic is split evenly until every active headline has 100 views.
 - **After that:** headlines with a higher click rate get more traffic (Thompson sampling). It only looks at the last 14 days, so when a headline's click rate dips, its traffic drops on its own. 15% of visitors always get a random headline, so a headline that lost can win back traffic.
 - **Click rate** = visitors who clicked any intake button ÷ visitors who saw the headline, each counted once per visit. Bots and ad-review crawlers aren't counted.
-- Every intake link carries `lp_variant=<headline key>` and `utm_content=lst7_<key>_<button>`, plus the UTMs, `fbclid`, `gclid` and `ttclid` from the page URL.
+- Every intake button says "Get Started Online Now" and links to `https://intake.trygenesis.com/?landing=listcle_t` (no UTMs). Change both with `ctaText` and `ctaQuery` in `CONFIG`. The tracker still records which headline each click came from.
 
 ### Change things (edit `CONFIG` at the top of `listicle.js`, then commit and push. Live in ~10 min.)
 - **Swap or add a headline:** edit `h1`/`sub`, or copy a block and give it a new short key (lowercase letters, numbers, `-`, `_`).
@@ -33,7 +33,8 @@ If you edit `Code.gs` later: Deploy → Manage deployments → edit → Version:
 
 ### Optional: count real intakes, not just clicks
 If Genesis's intake system or a GHL workflow can fire a webhook when someone finishes, have it call:
-`<web app URL>?event=convert&v=<lp_variant>&key=<POSTBACK_KEY>`
+`<web app URL>?event=convert&v=<headline key>&key=<POSTBACK_KEY>`
+(The intake links no longer carry the headline key, so this needs a way to know which headline the person saw, for example by adding `lp_variant` back to `ctaQuery`.)
 Those show in the dashboard's "Intakes" column. The headline picker still uses clicks, because clicks come in faster and in larger numbers.
 
 ### Privacy

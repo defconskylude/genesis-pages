@@ -48,8 +48,9 @@
       }
     },
     imgBase: "https://defconskylude.github.io/genesis-pages/img/",
-    // Ad-click IDs and UTM tags on the page URL are passed through to the intake so attribution survives.
-    forwardParams: ["utm_source", "utm_medium", "utm_campaign", "utm_term", "fbclid", "gclid", "ttclid"]
+    // Every intake button: same text, same link. The link gets only this query string (no UTMs).
+    ctaText: "Get Started Online Now",
+    ctaQuery: { landing: "listcle_t" }
   };
   // ── nothing below needs editing for headline changes ─────────────────────────
 
@@ -160,7 +161,7 @@
   var CSS = `
 #gn-lst{--bg:#f7f6f2; --surface:#ffffff; --ink:#111114; --muted:#5a5a63; --line:#e5e3dc;
     --brand:#3755ef; --brand-ink:#ffffff; --brand-dark:#2a42c4; --deep:#111114;
-    --lav:#9b6fe0; --lav-tint:#f2ecfc; --tint:#eef1fe; --ok:#16a34a; --bad:#b42318; --warm:#fff7ea;
+    --lav:#9b6fe0; --lav-tint:#f2ecfc; --tint:#eef1fe; --ok:#16a34a; --bad:#b42318; --warm:#fff7ea; --cta:#ea580c; --cta-dark:#c2410c;
     --ff-display:'Fraunces',Georgia,serif;
     --ff-body:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
     --col:640px; --pad:18px; --radius:16px;}
@@ -211,8 +212,8 @@
 #gn-lst .toc ol{margin:0;padding-left:20px}
 #gn-lst .toc li{margin:3px 0}
 #gn-lst .toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
-#gn-lst .btn{display:block;width:100%;text-align:center;background:var(--brand);color:var(--brand-ink);text-decoration:none;font:800 17px/1.2 var(--ff-body);padding:17px 18px;border-radius:12px;margin:18px 0 8px;min-height:54px;box-shadow:0 6px 16px rgba(55,85,239,.25)}
-#gn-lst .btn:hover{background:var(--brand-dark)}
+#gn-lst .btn{display:block;width:100%;text-align:center;background:var(--cta);color:#fff;text-decoration:none;font:800 17px/1.2 var(--ff-body);padding:17px 18px;border-radius:12px;margin:18px 0 8px;min-height:54px;box-shadow:0 6px 16px rgba(234,88,12,.28)}
+#gn-lst .btn:hover{background:var(--cta-dark);color:#fff}
 #gn-lst .reassure{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;font-size:12.5px;color:var(--muted);margin:0 0 6px}
 #gn-lst .reassure span:before{content:"✓ ";color:var(--ok);font-weight:800}
 #gn-lst .reason{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;margin:28px 0;scroll-margin-top:14px}
@@ -282,7 +283,7 @@
 #gn-lst details p{margin:.7em 0 0}
 #gn-lst .final{background:var(--deep);color:#fff;border-radius:20px;padding:26px 20px;margin:32px 0;text-align:center}
 #gn-lst .final h2{color:#fff;margin-top:0}
-#gn-lst .final .btn{background:#fff;color:var(--ink);box-shadow:none}
+#gn-lst .final .btn{background:var(--cta);color:#fff;box-shadow:none}
 #gn-lst .final .reassure{color:#c7c7d1}
 #gn-lst .isi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:28px 0;font-size:14px}
 #gn-lst .isi h3{margin-top:0}
@@ -291,7 +292,7 @@
 #gn-lst .sticky{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;transform:translateY(110%);transition:transform .25s ease;z-index:50;box-shadow:0 -6px 20px rgba(0,0,0,.06)}
 #gn-lst .sticky.show{transform:none}
 #gn-lst .sticky .txt{flex:1;font-size:13px;line-height:1.3}
-#gn-lst .sticky .btn{width:auto;margin:0;padding:12px 16px;font-size:15px;min-height:46px;box-shadow:none}
+#gn-lst .sticky .btn{width:auto;margin:0;padding:12px 14px;font-size:14.5px;min-height:46px;box-shadow:none;white-space:nowrap}
 @media(min-width:900px){#gn-lst .sticky{display:none}}
 #gn-lst{display:block;width:100%;margin:0;padding:0 0 1px;text-align:left}
 #gn-lst h1,#gn-lst h2,#gn-lst h3{color:var(--ink);text-transform:none}
@@ -306,14 +307,11 @@
 
   function render(variant) {
     var v = CONFIG.headlines[variant];
-    var H1 = esc(v.h1), SUB = esc(v.sub), IMG = CONFIG.imgBase;
+    var H1 = esc(v.h1), SUB = esc(v.sub), IMG = CONFIG.imgBase, CTA_TEXT = esc(CONFIG.ctaText);
     function cta(tag) {
       try {
         var u = new URL(CONFIG.intakeUrl);
-        CONFIG.forwardParams.forEach(function (k) { if (qs.get(k)) u.searchParams.set(k, qs.get(k)); });
-        if (!u.searchParams.get("utm_campaign")) u.searchParams.set("utm_campaign", "listicle_7things");
-        u.searchParams.set("utm_content", "lst7_" + variant + "_" + tag);
-        u.searchParams.set("lp_variant", variant);
+        Object.keys(CONFIG.ctaQuery).forEach(function (k) { u.searchParams.set(k, CONFIG.ctaQuery[k]); });
         return esc(u.toString());
       } catch (e) { return esc(CONFIG.intakeUrl); }
     }
@@ -429,7 +427,7 @@
          <p class="plain"><b>In plain words:</b> This chart is only a guide. It does not tell you if you are sick. Your provider makes the final call, and no one is promised a yes. If your BMI is 25 to 29, your provider also checks for other health problems that can come with extra weight.</p>
          <p class="fine">* This chart is not meant for medical diagnosis. A licensed prescriber evaluates each patient's health profile and determines whether treatment is appropriate; approval is not guaranteed by the criteria above.<br>** Those with a BMI of 25–29 may be considered after further review for the presence of additional weight-related medical issues.</p>
          <p>Here's the point. You answer some health questions. A real provider reads them. You get a real answer. No guessing. No pressure.</p>
-         <a class="btn" href="${cta("r3")}" data-gn-cta="r3" target="_top" rel="noopener">See If I Can Get It →</a>
+         <a class="btn" href="${cta("r3")}" data-gn-cta="r3" target="_top" rel="noopener">${CTA_TEXT}</a>
          <div class="reassure"><span>Takes a few minutes</span><span>A provider decides</span></div>
        </section>
        <section class="reason" id="gn-r4">
@@ -467,7 +465,7 @@
          <p>Lots of people put this off. They think it means a fight with insurance. Or a huge bill at the drug store.</p>
          <p>Genesis keeps it simple. The shot is $99 a month. You pay for it yourself. The price is the same each month. You don't need insurance. Shipping is free.</p>
          <p>Want to stop? When you cancel, the future bills stop too.</p>
-         <a class="btn" href="${cta("r5")}" data-gn-cta="r5" target="_top" rel="noopener">Check If I Qualify →</a>
+         <a class="btn" href="${cta("r5")}" data-gn-cta="r5" target="_top" rel="noopener">${CTA_TEXT}</a>
          <div class="reassure"><span>$99 a month if prescribed</span><span>Free shipping</span></div>
        </section>
        <section class="reason" id="gn-r6">
@@ -514,7 +512,7 @@
            <li>Fast, free shipping to your door</li>
            <li>No insurance needed</li>
          </ul>
-         <a class="btn" href="${cta("offer")}" data-gn-cta="offer" target="_top" rel="noopener">Get Started Online →</a>
+         <a class="btn" href="${cta("offer")}" data-gn-cta="offer" target="_top" rel="noopener">${CTA_TEXT}</a>
          <div class="reassure"><span>Takes a few minutes</span><span>LegitScript-certified</span><span>Cancel any time</span></div>
          <p class="rxnote">Eligibility evaluation and prescription required. Medication is provided only if deemed medically appropriate by a licensed provider. Compounded medications are not FDA-approved.</p>
        </section>
@@ -549,7 +547,7 @@
        <section class="final">
          <h2>Find out if the quiet could be for you</h2>
          <p style="color:#d7d7e0">A few minutes online. A real answer from a licensed provider.</p>
-         <a class="btn" href="${cta("final")}" data-gn-cta="final" target="_top" rel="noopener">Check If I Qualify →</a>
+         <a class="btn" href="${cta("final")}" data-gn-cta="final" target="_top" rel="noopener">${CTA_TEXT}</a>
          <div class="reassure"><span>$99 a month if prescribed</span><span>Free shipping</span><span>LegitScript-certified</span></div>
        </section>
        <section class="isi" id="gn-safety">
@@ -566,8 +564,8 @@
        </footer>
      </main>
      <div class="sticky" id="gn-sticky">
-       <div class="txt"><b>Compounded tirzepatide</b><br>$99 a month · same price each month</div>
-       <a class="btn" href="${cta("sticky")}" data-gn-cta="sticky" target="_top" rel="noopener">Check Now →</a>
+       <div class="txt"><b>$99 a month</b><br>Same price each month</div>
+       <a class="btn" href="${cta("sticky")}" data-gn-cta="sticky" target="_top" rel="noopener">${CTA_TEXT}</a>
      </div>`;
     return HTML;
   }
