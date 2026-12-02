@@ -298,6 +298,10 @@
 #gn-lst .final h2{color:#fff}
 #gn-lst p{color:inherit}
 #gn-lst svg text{font-family:'DM Sans',Arial,sans-serif}
+#gn-lst .bmiwhat{background:var(--tint);border-radius:14px;padding:14px 16px;margin:12px 0 16px}
+#gn-lst .bmiwhat p{margin:0 0 .6em}
+#gn-lst .bmiwhat p:last-child{margin:0}
+#gn-lst .plain{font-size:15px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0 8px}
 `;
 
   function render(variant) {
@@ -403,18 +407,26 @@
          <div class="rhead"><span class="num">3</span><span class="chip">✅ Will it work for me?</span></div>
          <h2>You don't have to guess if you can get it</h2>
          <p>A provider is a licensed health pro. Your provider looks at your health history and your goals. Then they decide if it's a good fit for you.</p>
-         <p>Genesis shares this simple guide up front:</p>
+         <div class="bmiwhat">
+           <p><b>First, what is BMI?</b></p>
+           <p>BMI is just a number. It compares how much you weigh to how tall you are.</p>
+           <p>Providers use it as a quick first check. It is not the whole story about your health.</p>
+           <p><b>Example:</b> A person who is 5 feet 6 inches tall and weighs 186 pounds has a BMI of about 30.</p>
+           <p>Not sure what yours is? That's okay. Your provider will look at it with you.</p>
+         </div>
+         <p>Here is the simple guide Genesis shares:</p>
          <div class="visual" style="padding:0;overflow:hidden">
            <table>
-             <thead><tr><th>BMI</th><th>Could treatment be an option?*</th></tr></thead>
+             <thead><tr><th>Your BMI</th><th>Could the shot be an option?*</th></tr></thead>
              <tbody>
-               <tr><td>24.9 or less</td><td>Case by case</td></tr>
-               <tr><td>25.0 – 26.9</td><td>Case by case**</td></tr>
+               <tr><td>24.9 or less</td><td>Maybe. A provider looks closer.</td></tr>
+               <tr><td>25.0 – 26.9</td><td>Maybe. A provider looks closer.**</td></tr>
                <tr><td>27.0 – 29.9</td><td class="likely">Likely**</td></tr>
                <tr><td>30.0 or above</td><td class="likely">Likely</td></tr>
              </tbody>
            </table>
          </div>
+         <p class="plain"><b>In plain words:</b> This chart is only a guide. It does not tell you if you are sick. Your provider makes the final call, and no one is promised a yes. If your BMI is 25 to 29, your provider also checks for other health problems that can come with extra weight.</p>
          <p class="fine">* This chart is not meant for medical diagnosis. A licensed prescriber evaluates each patient's health profile and determines whether treatment is appropriate; approval is not guaranteed by the criteria above.<br>** Those with a BMI of 25–29 may be considered after further review for the presence of additional weight-related medical issues.</p>
          <p>Here's the point. You answer some health questions. A real provider reads them. You get a real answer. No guessing. No pressure.</p>
          <a class="btn" href="${cta("r3")}" data-gn-cta="r3" target="_top" rel="noopener">See If I Can Get It →</a>
